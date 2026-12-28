@@ -20,8 +20,8 @@ const WorkspacePage = React.lazy(() =>
 const B2BPage = React.lazy(() =>
   import('./pages/B2BPage').then((m) => ({ default: m.B2BPage })),
 );
-const PassportPage = React.lazy(() =>
-  import('./pages/PassportPage').then((m) => ({ default: m.PassportPage })),
+const ProfilePage = React.lazy(() =>
+  import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })),
 );
 const SecurityPage = React.lazy(() =>
   import('./pages/SecurityPage').then((m) => ({ default: m.SecurityPage })),
@@ -55,7 +55,7 @@ const RouteSkeleton: React.FC = () => (
 const HandleRouteDispatcher: React.FC = () => {
   const { handle } = useParams<{ handle: string }>();
   if (handle && handle.startsWith('@')) {
-    return <PassportPage />;
+    return <ProfilePage />;
   }
   return <Navigate to="/" replace />;
 };
@@ -73,8 +73,9 @@ export const App: React.FC = () => {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/workspace" element={<WorkspacePage />} />
                 <Route path="/b2b" element={<B2BPage />} />
-                <Route path="/passport" element={<PassportPage />} />
-                <Route path="/@name_surname" element={<PassportPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/passport" element={<Navigate to="/profile" replace />} />
+                <Route path="/@name_surname" element={<ProfilePage />} />
                 <Route path="/security" element={<SecurityPage />} />
                 <Route path="/pricing" element={<PricingPage />} />
                 <Route path="/:handle" element={<HandleRouteDispatcher />} />

@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/workspace', label: 'Workspace' },
   { to: '/b2b', label: 'B2B Clients' },
-  { to: '/passport', label: 'Trust Passport' },
+  { to: '/profile', label: 'Verified Profile' },
   { to: '/security', label: 'Security' },
   { to: '/pricing', label: 'Pricing' },
 ];

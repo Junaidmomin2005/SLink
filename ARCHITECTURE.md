@@ -1,7 +1,7 @@
 # SLink (`slink.in`) — Frontend Architecture
 
 ## 1. Architectural Overview
-SLink is a 100% client-side, multi-route React 18 + TypeScript single-page application engineered for digital identity, UAN/EPFO employment verification, and social trust infrastructure. All interactive flows—including social handle formatting, 4-step identity verification with live webcam/liveness mesh preview, UAN credential preview, B2B screening console, matrimonial trust report generation, and public Trust Passport sharing—execute strictly in browser memory with zero external backend dependencies.
+SLink is a 100% client-side, multi-route React 18 + TypeScript single-page application engineered for digital identity, UAN/EPFO employment verification, and social trust infrastructure. All interactive flows—including social handle formatting, 4-step identity verification with live webcam/liveness mesh preview, UAN credential preview, B2B screening console, matrimonial trust report generation, and public Verified Profile sharing—execute strictly in browser memory with zero external backend dependencies.
 
 ---
 
@@ -15,7 +15,7 @@ src/
 ├── data/
 │   ├── platforms.ts                # 24+ social/developer/creator platforms with SVG glyph keys & URL builders
 │   ├── b2bData.ts                  # B2B screening records, credit packs, API payload templates
-│   └── passportData.ts             # Public Trust Passport profile records & FAQ/Architecture datasets
+│   └── profileData.ts              # Public Verified Profile records & FAQ/Architecture datasets
 ├── hooks/
 │   ├── useDocumentTitle.ts         # Route-level HTML <title> synchronization
 │   ├── useMediaQuery.ts            # Breakpoint detection for responsive Three.js LOD & drawer behavior
@@ -44,7 +44,7 @@ src/
     ├── HomePage.tsx                # / — Hero + Three.js sphere, fraud context, 3-Node Bento, security, FAQ
     ├── WorkspacePage.tsx           # /workspace — 3-module interactive verification studio
     ├── B2BPage.tsx                 # /b2b — Segmented enterprise portal (Marriage Bureau & Company Screening)
-    ├── PassportPage.tsx            # /passport & /@:handle — Live public Trust Passport & QR modal
+    ├── ProfilePage.tsx             # /profile & /@:handle — Live public Verified Profile & QR modal
     ├── SecurityPage.tsx            # /security — Interactive zero-storage purge & anti-OSINT architecture
     └── PricingPage.tsx             # /pricing — Individual, Startup Wallet, and Marriage Bureau Partner tiers
 ```
@@ -58,7 +58,7 @@ src/
   - `/` → `HomePage`
   - `/workspace` → `WorkspacePage` (supports `?module=social|identity|professional`)
   - `/b2b` → `B2BPage` (supports `?segment=bureau|business`)
-  - `/passport` and `/@name_surname` (plus `/@:handle`) → `PassportPage`
+  - `/profile` and `/@name_surname` (plus `/@:handle`) → `ProfilePage` (with `/passport` redirecting to `/profile`)
   - `/security` → `SecurityPage`
   - `/pricing` → `PricingPage`
 - **Service-Closed Enforcement Boundary:**

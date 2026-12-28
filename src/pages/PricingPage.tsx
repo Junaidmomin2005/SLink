@@ -19,13 +19,13 @@ export const PricingPage: React.FC = () => {
             Pay-Per-Check Infrastructure. Zero Forced Subscriptions.
           </h1>
           <p className="text-sm sm:text-base leading-relaxed text-[#475569]">
-            Individuals publish a public Trust Passport at no cost. Hiring teams and marriage bureaus pay strictly per verified attestation—with prepaid credits that never expire.
+            Individuals publish a public Verified Profile at no cost. Hiring teams and marriage bureaus pay strictly per verified attestation—with prepaid credits that never expire.
           </p>
         </div>
 
         {/* 3 Realistic Tiers */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
-          {/* Tier 1: Individual Passport */}
+          {/* Tier 1: Individual Verified Profile */}
           <div className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-subtle">
             <div className="space-y-5">
               <div className="flex items-center justify-between">
@@ -39,7 +39,7 @@ export const PricingPage: React.FC = () => {
 
               <div>
                 <h2 className="font-display text-xl font-bold text-[#0F172A]">
-                  Individual Passport
+                  Verified SLink Profile
                 </h2>
                 <p className="mt-1 text-xs text-[#475569]">
                   Canonical `slink.in/@username` profile with selective social disclosure.
@@ -51,7 +51,7 @@ export const PricingPage: React.FC = () => {
                   <span className="font-display text-3xl font-extrabold text-[#0F172A]">
                     Free
                   </span>
-                  <span className="text-xs text-[#475569]">Public Social Passport</span>
+                  <span className="text-xs text-[#475569]">Public Social Profile</span>
                 </div>
                 <p className="mt-1.5 font-mono text-xs text-[#059669]">
                   ₹199 one-time · Verified Identity &amp; UAN Badge

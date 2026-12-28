@@ -85,7 +85,7 @@ export const WorkspacePage: React.FC = () => {
               to="/@name_surname"
               className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 text-xs font-semibold text-[#0F172A] hover:bg-slate-100"
             >
-              <span>Inspect Passport View</span>
+              <span>View Verified Profile</span>
               <ExternalLink className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
             </Link>
           </div>
@@ -159,7 +159,7 @@ export const WorkspacePage: React.FC = () => {
                 })}
               </div>
 
-              {/* Publish SLink Passport Card */}
+              {/* Publish SLink Verified Profile Card */}
               <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-subtle space-y-3">
                 <div>
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
@@ -169,7 +169,7 @@ export const WorkspacePage: React.FC = () => {
                     slink.in/@username
                   </p>
                   <p className="mt-1 text-xs text-[#475569]">
-                    Publish verified nodes to your cryptographic Trust Passport.
+                    Publish verified nodes to your SLink Verified Profile.
                   </p>
                 </div>
                 <ServiceClosedButton fullWidth size="sm" />

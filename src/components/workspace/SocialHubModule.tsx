@@ -349,7 +349,7 @@ export const SocialHubModule: React.FC = () => {
           <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] pb-4">
             <div>
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                Live Passport Stack
+                Live Profile Stack
               </span>
               <h3 className="mt-1 font-display text-base font-bold text-[#0F172A]">
                 Selected Social Node

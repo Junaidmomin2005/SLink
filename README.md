@@ -18,7 +18,7 @@
 - **B2B Clients Portal (`/b2b`)**
   - **Company / Business Verification:** Pre-interview 3D liveness & UAN screening request form, searchable/filterable Candidate Screening Console with inspection drawer, Prepaid API Credit Wallet estimator, and `cURL` / JSON webhook snippet viewer.
   - **Marriage Bureau Verification:** 3-layer family trust breakdown, bureau candidate intake form, printable Matrimonial Trust Certificate modal with QR seal, and interactive Partner Revenue Calculator.
-- **Public Trust Passport (`/passport` & `/@name_surname`)**
+- **Public Verified Profile (`/profile` & `/@name_surname`)**
   - Shareable profile view with copy-link toast, QR code modal, animated 3-Node Trust Score ring, EPFO-confirmed employment timeline, and `Public` / `Locked` social links.
 - **Security (`/security`) & Pricing (`/pricing`)**
   - Interactive Zero-Storage Memory Purge pipeline inspector, Anti-OSINT/DPDP/Active Liveness architecture modules, and Individual, Startup Credit Wallet, and Marriage Bureau Partner tiers.

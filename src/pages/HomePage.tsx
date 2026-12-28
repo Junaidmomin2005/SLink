@@ -14,12 +14,93 @@ import {
   ServerOff,
   EyeOff,
   CheckCircle2,
+  AlertTriangle,
+  UserCheck,
+  Briefcase,
+  Video,
+  HeartHandshake,
 } from 'lucide-react';
 import { PageShell } from '../components/layout/PageShell';
-import { HOME_FAQS } from '../data/passportData';
+import { HOME_FAQS } from '../data/profileData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const TrustSphereCanvas = React.lazy(() => import('../three/TrustSphereCanvas'));
+
+const FRAUD_SOLUTIONS = [
+  {
+    id: 'ai-impersonation',
+    threatTag: 'Threat 01 · Identity & AI Spoofing',
+    title: 'Identity Fraud & AI Impersonation',
+    problem:
+      'Scammers steal photos, clone identities, and use AI deepfakes to pose as real individuals across freelance marketplaces, messaging apps, and online communities.',
+    solution:
+      'Government ID validation paired with active 3D facial liveness confirms a real, unique human controls the profile—blocking bots and impersonators.',
+    icon: Fingerprint,
+  },
+  {
+    id: 'fake-job-profiles',
+    threatTag: 'Threat 02 · Credential Fabrication',
+    title: 'Fake Job Profiles & Fabricated Resumes',
+    problem:
+      'Inflated titles, fake company histories, and unverified LinkedIn claims mislead recruiters, startup founders, and families making high-stakes decisions.',
+    solution:
+      'Consent-based UAN / EPFO tenure verification confirms real employment history and company association without exposing private salary figures.',
+    icon: Briefcase,
+  },
+  {
+    id: 'proxy-interviews',
+    threatTag: 'Threat 03 · Remote Screening Abuse',
+    title: 'Proxy Interviews & Remote Hiring Scams',
+    problem:
+      'Fraudulent candidates hire third-party proxies to clear remote technical rounds on their behalf, costing engineering teams time, money, and security exposure.',
+    solution:
+      'Pre-interview active liveness checks verify that the person on the interview call matches the verified candidate before engineering hours are spent.',
+    icon: Video,
+  },
+  {
+    id: 'catfishing-matrimonial',
+    threatTag: 'Threat 04 · Social & Matchmaking Risk',
+    title: 'Catfishing, Fake Accounts & Matrimonial Misrepresentation',
+    problem:
+      'Unverified profiles, hidden identities, and false career claims turn personal introductions, P2P deals, and matrimonial matches into financial and emotional risks.',
+    solution:
+      'Unified identity, employment, and social account ownership under one shareable slink.in/@username link—giving both individuals and marriage bureaus reliable verification.',
+    icon: HeartHandshake,
+  },
+];
+
+const USE_CASE_HIGHLIGHTS = [
+  {
+    audience: 'Individuals',
+    title: 'Verified SLink Profile',
+    stops: 'Stops identity cloning, catfishing, and OSINT handle harvesting.',
+    workflow:
+      'Verify Government ID + UAN tenure once, then control 25+ social handles with Public or Locked toggles on your slink.in/@username profile.',
+    to: '/workspace',
+    cta: 'Open Verification Workspace',
+    icon: UserCheck,
+  },
+  {
+    audience: 'Hiring Teams & CTOs',
+    title: 'Pre-Interview Gatekeeper',
+    stops: 'Stops proxy interviews, resume inflation, and fabricated employer histories.',
+    workflow:
+      'Run 45-second 3D active liveness checks and EPFO UAN tenure audits before engineering rounds via the Screening Console or REST API.',
+    to: '/b2b?segment=business',
+    cta: 'Explore Company Screening',
+    icon: Building2,
+  },
+  {
+    audience: 'Marriage Bureaus',
+    title: 'Matrimonial Trust Certificates',
+    stops: 'Stops career misrepresentation, impersonation, and unverified family dossiers.',
+    workflow:
+      'Issue tamper-evident 3-layer Trust Certificates combining legal ID match, EPFO tenure confirmation, and authentic social ownership.',
+    to: '/b2b?segment=bureau',
+    cta: 'Explore Bureau Portal',
+    icon: HeartHandshake,
+  },
+];
 
 const SECURITY_PILLARS = [
   {
@@ -49,7 +130,7 @@ const SECURITY_PILLARS = [
     tag: '03 · Anti-Scraping Defense',
     title: 'IP Rate Limiting & Non-Indexed Routes',
     summary:
-      'Public Trust Passports enforce strict edge IP throttling, X-Robots-Tag noindex headers, and automated scraper pattern blocking.',
+      'Public Verified Profiles enforce strict edge IP throttling, X-Robots-Tag noindex headers, and automated scraper pattern blocking.',
     metric: 'Edge WAF + Token Bucket',
     detail:
       'Protects high-signal engineering and matrimonial profiles from automated OSINT harvesting and bulk identity enumeration.',
@@ -58,7 +139,7 @@ const SECURITY_PILLARS = [
 ];
 
 export const HomePage: React.FC = () => {
-  useDocumentTitle('SLink — Digital Identity & Trust Infrastructure');
+  useDocumentTitle('SLink — Stop Impersonation, Fake Job Profiles & Identity Fraud');
   const [activeSecurityId, setActiveSecurityId] = useState<string>('purge');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -90,18 +171,20 @@ export const HomePage: React.FC = () => {
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111C30] px-3.5 py-1.5 text-xs font-medium text-emerald-300">
                 <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
                 <span className="font-mono tracking-wide uppercase">
-                  3-Node Cryptographic Trust Protocol
+                  Anti-Impersonation &amp; Identity Trust Protocol
                 </span>
               </div>
 
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[52px] lg:leading-[1.08]">
-                Cryptographic Proof of Who You Really Are.
+              <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[50px] lg:leading-[1.08]">
+                Stop Impersonation, Fake Job Profiles &amp; Identity Fraud.
               </h1>
 
               <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                SLink unifies <strong className="text-white">Government Identity</strong>,{' '}
-                <strong className="text-white">UAN / EPFO Employment Tenure</strong>, and{' '}
-                <strong className="text-white">Social Account Ownership</strong> into one zero-storage Trust Passport (`slink.in/@username`) built for remote hiring and high-trust introductions.
+                Fake identities, fabricated work histories, proxy interviews, and AI impersonation thrive because anyone can fake an online profile. SLink stops digital deception at the source—combining{' '}
+                <strong className="text-white">Government Identity</strong>,{' '}
+                <strong className="text-white">UAN / EPFO employment verification</strong>, and{' '}
+                <strong className="text-white">verified social ownership</strong> into one zero-storage Verified Profile (
+                <span className="font-mono text-emerald-300">slink.in/@username</span>).
               </p>
 
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
@@ -158,7 +241,7 @@ export const HomePage: React.FC = () => {
                 >
                   <div className="flex items-center gap-2">
                     <Fingerprint className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
-                    <span className="text-xs font-semibold text-white">Identity Attestation</span>
+                    <span className="text-xs font-semibold text-white">Identity Verified</span>
                   </div>
                   <p className="mt-1 font-mono text-[10px] text-emerald-300">
                     3D Liveness · DigiLocker Match
@@ -173,7 +256,7 @@ export const HomePage: React.FC = () => {
                 >
                   <div className="flex items-center gap-2">
                     <Building2 className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
-                    <span className="text-xs font-semibold text-white">UAN Employment Match</span>
+                    <span className="text-xs font-semibold text-white">UAN Tenure Confirmed</span>
                   </div>
                   <p className="mt-1 font-mono text-[10px] text-slate-300">
                     EPFO Tenure · Salary Redacted
@@ -189,7 +272,7 @@ export const HomePage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <Lock className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
                     <span className="text-xs font-semibold text-white">
-                      Selective Disclosure Active
+                      Impersonation Blocked
                     </span>
                   </div>
                   <p className="mt-1 font-mono text-[10px] text-slate-300">
@@ -202,94 +285,104 @@ export const HomePage: React.FC = () => {
         </PageShell>
       </section>
 
-      {/* TRUST METRICS & REAL-WORLD FRAUD CONTEXT STRIP */}
+      {/* DEDICATED SECTION DIRECTLY BELOW HERO: THE FRAUD PROBLEMS WE SOLVE */}
       <section className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
-        <PageShell className="py-12">
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between mb-8">
-            <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
-                Why Digital Trust Fails Today
-              </span>
-              <h2 className="mt-1 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
-                Built Against Impersonation &amp; Credential Fraud
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-[#475569]">
-              Static PDF resumes and unverified social handles break down in remote engineering hiring and high-stakes introductions.
+        <PageShell className="py-16 sm:py-20">
+          <div className="max-w-3xl space-y-2.5 mb-10">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+              What SLink Solves
+            </span>
+            <h2 className="font-display text-2xl font-bold text-[#0F172A] sm:text-4xl">
+              The Fraud Problems We Solve
+            </h2>
+            <p className="text-base leading-relaxed text-[#475569]">
+              Visual trust is broken online. SLink replaces guesswork with verifiable proof across four high-risk threats.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                stat: '1 in 6',
-                label: 'Remote Tech Screening Flags',
-                detail: 'Proxy candidates or AI voice/video injection attempts observed in un-gated coding rounds.',
-              },
-              {
-                stat: '350 ms',
-                label: 'Volatile Memory Purge',
-                detail: 'Raw government ID XML and biometric frames are discarded immediately post-attestation.',
-              },
-              {
-                stat: '12-Digit',
-                label: 'EPFO UAN Ledger Audit',
-                detail: 'Verifies true employer legal entities and tenure continuity without exposing salary.',
-              },
-              {
-                stat: '25+',
-                label: 'Verified Social Anchors',
-                detail: 'GitHub, X, Peerlist, Instagram, and creator handles unified behind Public or Locked controls.',
-              },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-subtle"
-              >
-                <p className="font-display text-2xl font-extrabold text-[#0F172A]">
-                  {item.stat}
-                </p>
-                <p className="mt-1 text-xs font-bold uppercase tracking-wider text-[#059669]">
-                  {item.label}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">{item.detail}</p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {FRAUD_SOLUTIONS.map((item, idx) => {
+              const Icon = item.icon;
+              const colSpan =
+                idx === 0 || idx === 3 ? 'lg:col-span-7' : 'lg:col-span-5';
+              return (
+                <div
+                  key={item.id}
+                  className={`${colSpan} rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 shadow-card flex flex-col justify-between space-y-5`}
+                >
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50/80 px-3 py-1 font-mono text-[11px] font-semibold text-[#B91C1C]">
+                        <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>{item.threatTag}</span>
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F172A]">
+                      {item.title}
+                    </h3>
+
+                    <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                      <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#475569]">
+                        The Problem
+                      </p>
+                      <p className="mt-1 text-sm leading-relaxed text-[#475569]">
+                        {item.problem}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/45 p-4">
+                    <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#059669]">
+                      The SLink Solution
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed font-medium text-[#0F172A]">
+                      {item.solution}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </PageShell>
       </section>
 
-      {/* THE 3-NODE VERIFICATION ARCHITECTURE (Asymmetric Bento Grid) */}
+      {/* HOW SLINK WORKS: 3-NODE VERIFICATION ARCHITECTURE */}
       <section className="bg-white bg-arch-grid">
         <PageShell className="py-16 sm:py-20">
           <div className="max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#059669]">
-              3-Node Verification Architecture
+              How SLink Works
             </span>
             <h2 className="mt-2 font-display text-2xl font-bold text-[#0F172A] sm:text-4xl">
-              Three Independent Anchors. One Cryptographic Passport.
+              Three Independent Anchors. One Verified SLink Profile.
             </h2>
             <p className="mt-3 text-base text-[#475569]">
-              A single social link is easy to spoof. SLink binds legal identity, statutory employment history, and digital presence into a single verifiable graph.
+              Every node is engineered to neutralize a specific fraud vector—binding legal identity, statutory employment history, and social account ownership into one verifiable graph.
             </p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
-            {/* Node 01: Wide Lead Card */}
+            {/* Node 01: Identity Anchor */}
             <div className="lg:col-span-7 rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-card flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold text-[#059669]">
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     <span>NODE 01 · IDENTITY ANCHOR</span>
                   </span>
-                  <span className="font-mono text-xs text-[#475569]">DigiLocker + 3D Liveness</span>
+                  <span className="font-mono text-xs font-semibold text-[#B91C1C]">
+                    Stops fake identities &amp; deepfake impersonation
+                  </span>
                 </div>
                 <h3 className="mt-5 font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
                   Government Credential &amp; Active 3D Liveness
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
-                  Establishes human presence and legal identity via DigiLocker OTP, Passport, or Driving License paired with real-time depth contour liveness detection—blocking static photo spoofs and virtual camera relays.
+                  Establishes human presence and legal identity via DigiLocker OTP, Driving License, or travel ID paired with real-time 3D depth contour liveness detection—blocking cloned profiles, bots, and virtual camera relays.
                 </p>
               </div>
 
@@ -315,18 +408,23 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Node 02: Vertical Dark Accent Card */}
+            {/* Node 02: Professional & UAN Anchor */}
             <div className="lg:col-span-5 rounded-2xl border border-white/10 bg-[#0B1220] p-6 sm:p-8 text-white shadow-obsidian flex flex-col justify-between">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-lg border border-blue-400/30 bg-blue-500/10 px-3 py-1 font-mono text-xs font-semibold text-blue-300">
-                  <Building2 className="h-4 w-4" aria-hidden="true" />
-                  <span>NODE 02 · PROFESSIONAL &amp; UAN</span>
-                </span>
-                <h3 className="mt-5 font-display text-xl font-bold text-white">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-lg border border-blue-400/30 bg-blue-500/10 px-3 py-1 font-mono text-xs font-semibold text-blue-300">
+                    <Building2 className="h-4 w-4" aria-hidden="true" />
+                    <span>NODE 02 · PROFESSIONAL &amp; UAN</span>
+                  </span>
+                </div>
+                <p className="mt-3 font-mono text-xs font-semibold text-emerald-300">
+                  Stops fake job profiles &amp; resume fraud
+                </p>
+                <h3 className="mt-2 font-display text-xl font-bold text-white">
                   EPFO / UAN Tenure &amp; Work Domain Verification
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                  Confirms real employment history through read-only 12-digit UAN service records and corporate MX email checks. Salary figures and provident fund balances are never requested.
+                  Confirms real employment history through read-only 12-digit UAN service records and corporate MX email checks. Salary figures and provident fund balances are never read or disclosed.
                 </p>
               </div>
 
@@ -349,19 +447,24 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Node 03: Full-Width Bottom Bento Row */}
+            {/* Node 03: Digital Social Anchor */}
             <div className="lg:col-span-12 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8 shadow-subtle">
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-7 space-y-3">
-                  <span className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1 font-mono text-xs font-semibold text-[#0F172A]">
-                    <Share2 className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
-                    <span>NODE 03 · DIGITAL SOCIAL ANCHOR</span>
-                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1 font-mono text-xs font-semibold text-[#0F172A]">
+                      <Share2 className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
+                      <span>NODE 03 · DIGITAL SOCIAL ANCHOR</span>
+                    </span>
+                    <span className="font-mono text-xs font-semibold text-[#B91C1C]">
+                      Stops stolen handles &amp; account impersonation
+                    </span>
+                  </div>
                   <h3 className="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
                     25+ Social, Developer &amp; Creator Platforms with Selective Disclosure
                   </h3>
                   <p className="text-sm leading-relaxed text-[#475569]">
-                    Bind GitHub, X, Peerlist, Instagram, Discord, Substack, and Telegram under one canonical passport. Mark work profiles <strong>Public</strong> while keeping personal handles <strong>Locked</strong> against OSINT scraping.
+                    Bind GitHub, X, Peerlist, Instagram, Discord, Substack, and Telegram under one canonical SLink Profile. Toggle work handles <strong>Public</strong> while marking personal accounts <strong>Locked</strong> to prevent OSINT scraping.
                   </p>
                 </div>
 
@@ -376,12 +479,69 @@ export const HomePage: React.FC = () => {
                     to="/@name_surname"
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0B1220] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#111C30]"
                   >
-                    <span>View Live Passport</span>
+                    <span>View Verified Profile</span>
                     <ArrowRight className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
             </div>
+          </div>
+        </PageShell>
+      </section>
+
+      {/* USE-CASE HIGHLIGHTS: INDIVIDUALS, HIRING TEAMS, MARRIAGE BUREAUS */}
+      <section className="border-t border-[#E2E8F0] bg-white">
+        <PageShell className="py-16 sm:py-20">
+          <div className="max-w-2xl mb-10">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+              Use-Case Highlights
+            </span>
+            <h2 className="mt-2 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              Built for High-Trust People, Hiring Teams &amp; Matchmakers
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            {USE_CASE_HIGHLIGHTS.map((uc) => {
+              const Icon = uc.icon;
+              return (
+                <div
+                  key={uc.audience}
+                  className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 shadow-subtle"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#059669]">
+                        {uc.audience}
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                      {uc.title}
+                    </h3>
+
+                    <p className="rounded-lg border border-red-200 bg-red-50/70 px-3 py-2 text-xs font-semibold text-[#B91C1C]">
+                      {uc.stops}
+                    </p>
+
+                    <p className="text-sm leading-relaxed text-[#475569]">{uc.workflow}</p>
+                  </div>
+
+                  <div className="mt-6 border-t border-[#E2E8F0] pt-4">
+                    <Link
+                      to={uc.to}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:underline"
+                    >
+                      <span>{uc.cta}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </PageShell>
       </section>
@@ -500,7 +660,7 @@ export const HomePage: React.FC = () => {
           <div className="mx-auto max-w-3xl">
             <div className="text-center space-y-2 mb-10">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#059669]">
-                Protocol &amp; Privacy Questions
+                Anti-Fraud &amp; Privacy Questions
               </span>
               <h2 className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
                 Frequently Asked Questions

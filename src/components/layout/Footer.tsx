@@ -30,8 +30,8 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/passport" className="text-slate-400 hover:text-white transition-colors">
-                  Trust Passport
+                <Link to="/profile" className="text-slate-400 hover:text-white transition-colors">
+                  Verified Profile
                 </Link>
               </li>
               <li>

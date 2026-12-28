@@ -1,8 +1,8 @@
 # SLink (`slink.in`) — Frontend Performance & Optimization Specification
 
 ## 1. Bundle Splitting & Route Lazy-Loading
-- **Route-Level Code Splitting:** Every route page (`HomePage`, `WorkspacePage`, `B2BPage`, `PassportPage`, `SecurityPage`, `PricingPage`) is loaded via `React.lazy()` wrapped in a `<Suspense>` boundary with a height-matched alabaster/obsidian skeleton loader to prevent layout jumps.
-- **3D WebGL Isolation:** `three` (~150 kB gzipped) is strictly isolated inside `src/three/TrustSphereCanvas.tsx` and loaded via `React.lazy()` so non-Hero routes (`/workspace`, `/b2b`, `/passport`, `/security`, `/pricing`) never download or parse Three.js chunks unless `/` is visited.
+- **Route-Level Code Splitting:** Every route page (`HomePage`, `WorkspacePage`, `B2BPage`, `ProfilePage`, `SecurityPage`, `PricingPage`) is loaded via `React.lazy()` wrapped in a `<Suspense>` boundary with a height-matched alabaster/obsidian skeleton loader to prevent layout jumps.
+- **3D WebGL Isolation:** `three` (~150 kB gzipped) is strictly isolated inside `src/three/TrustSphereCanvas.tsx` and loaded via `React.lazy()` so non-Hero routes (`/workspace`, `/b2b`, `/profile`, `/security`, `/pricing`) never download or parse Three.js chunks unless `/` is visited.
 - **Vendor Chunking (`vite.config.ts`):** Manual Rollup chunk splitting separates `react-vendor` (`react`, `react-dom`, `react-router-dom`), `motion-vendor` (`framer-motion`), and `three-vendor` (`three`) for optimal HTTP/2 caching.
 
 ---

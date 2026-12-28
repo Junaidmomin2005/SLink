@@ -352,7 +352,7 @@ export const ProfessionalUanModule: React.FC = () => {
             <div className="rounded-2xl border border-[#E2E8F0] bg-[#0B1220] p-6 text-white shadow-obsidian space-y-5">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
-                  Passport Credential Preview
+                  Verified Profile Credential Preview
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -395,7 +395,7 @@ export const ProfessionalUanModule: React.FC = () => {
               </div>
 
               <p className="text-xs leading-relaxed text-slate-400">
-                This badge renders on your public SLink Trust Passport once EPFO attestation completes.
+                This badge renders on your public SLink Verified Profile once EPFO attestation completes.
               </p>
             </div>
           </div>

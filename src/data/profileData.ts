@@ -1,4 +1,4 @@
-export interface PassportEmploymentEntry {
+export interface ProfileEmploymentEntry {
   id: string;
   employer: string;
   role: string;
@@ -8,7 +8,7 @@ export interface PassportEmploymentEntry {
   epfoCodeMasked: string;
 }
 
-export interface PassportSocialAccount {
+export interface ProfileSocialAccount {
   platformId: string;
   platformName: string;
   handle: string;
@@ -17,7 +17,7 @@ export interface PassportSocialAccount {
   verifiedAt: string;
 }
 
-export interface TrustPassportProfile {
+export interface VerifiedProfileData {
   handle: string;
   fullName: string;
   headline: string;
@@ -31,11 +31,11 @@ export interface TrustPassportProfile {
     professional: { verified: boolean; method: string; totalTenure: string };
     social: { verified: boolean; linkedCount: number; publicCount: number; lockedCount: number };
   };
-  employmentTimeline: PassportEmploymentEntry[];
-  socialAccounts: PassportSocialAccount[];
+  employmentTimeline: ProfileEmploymentEntry[];
+  socialAccounts: ProfileSocialAccount[];
 }
 
-export const DEFAULT_PASSPORT: TrustPassportProfile = {
+export const DEFAULT_VERIFIED_PROFILE: VerifiedProfileData = {
   handle: 'name_surname',
   fullName: 'Name Surname',
   headline: 'Staff Distributed Systems Engineer · Payment Ledger Infrastructure',
@@ -149,28 +149,28 @@ export interface FaqEntry {
 
 export const HOME_FAQS: FaqEntry[] = [
   {
-    question: 'Does SLink store Aadhaar numbers, PAN cards, or selfie images?',
+    question: 'How does SLink stop identity theft and AI impersonation?',
     answer:
-      'No. SLink runs a Zero-Storage Memory Purge pipeline. Government ID payloads, EPFO read-only responses, and 3D liveness frames are processed strictly inside volatile memory enclaves to compute a cryptographic boolean attestation and immediately purged before disk persistence.',
+      'SLink binds legal government identity (via DigiLocker OTP, Driving License, or travel ID) to an active 3D facial liveness check. This confirms a real, unique human controls the SLink Profile—blocking cloned photos, virtual camera relays, and AI deepfake impersonators.',
   },
   {
-    question: 'How does UAN / EPFO verification work without exposing salary figures?',
+    question: 'How does SLink detect fake job profiles and fabricated resumes?',
     answer:
-      'With explicit user consent, SLink reads only service history metadata (employer legal entity name, date of joining, and date of exit) to confirm tenure continuity. Salary, PF balance, and personal nominee details are never requested or surfaced.',
+      'With explicit user consent, SLink reads EPFO UAN service history metadata (legal employer entity name, joining date, and exit date) to confirm true tenure continuity. Salary figures and provident fund balances are never read or exposed.',
   },
   {
-    question: 'Why can social accounts be marked as Locked on a Trust Passport?',
+    question: 'How do engineering teams stop proxy interviews before wasting panel hours?',
     answer:
-      'Selective Disclosure protects individuals from OSINT scraping and unsolicited outreach. A Locked social account proves to recruiters or families that you legitimately own the handle without publishing the username or URL publicly.',
+      'Hiring teams trigger a 45-second Pre-Round Active Liveness Gatekeeper paired with UAN employment verification before technical rounds begin—ensuring the person writing code on the live call is the same verified candidate.',
   },
   {
-    question: 'How do engineering teams stop proxy interviews with SLink?',
+    question: 'Why can social accounts be marked as Locked on a Verified Profile?',
     answer:
-      'CTOs and talent teams trigger a 45-second Pre-Round Active Liveness Gatekeeper paired with UAN employment verification prior to live technical interviews, ensuring the person writing code on the call matches the verified candidate.',
+      'Selective Disclosure protects individuals from OSINT scraping, doxxing, and catfishing. Marking a social account as Locked proves to recruiters, peers, or families that you own the handle without publishing the username or URL publicly.',
   },
   {
-    question: 'How do marriage bureaus use SLink Trust Certificates?',
+    question: 'Does SLink store Aadhaar numbers, government ID files, or selfie images?',
     answer:
-      'Matchmaking bureaus issue candidate verification links that bundle Government ID match, EPFO-backed employer & tenure confirmation, and authentic social footprint checks into a single tamper-evident PDF & QR certificate.',
+      'No. SLink executes a Zero-Storage Memory Purge pipeline. Raw ID payloads, EPFO responses, and biometric liveness frames are processed strictly inside volatile enclave memory to generate a signed boolean attestation and purged within 350 ms.',
   },
 ];

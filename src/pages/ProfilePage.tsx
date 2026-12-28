@@ -16,20 +16,20 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PageShell } from '../components/layout/PageShell';
-import { DEFAULT_PASSPORT } from '../data/passportData';
+import { DEFAULT_VERIFIED_PROFILE } from '../data/profileData';
 import { TrustScoreRing } from '../components/ui/TrustScoreRing';
 import { PlatformIcon } from '../components/ui/PlatformIcon';
 import { ServiceClosedButton } from '../components/ui/ServiceClosedButton';
 import { useClipboard } from '../hooks/useClipboard';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
-export const PassportPage: React.FC = () => {
+export const ProfilePage: React.FC = () => {
   const params = useParams<{ handle?: string }>();
-  const rawHandle = (params.handle || DEFAULT_PASSPORT.handle).replace(/^@/, '');
-  const displayHandle = rawHandle || DEFAULT_PASSPORT.handle;
-  const passportUrl = `https://slink.in/@${displayHandle}`;
+  const rawHandle = (params.handle || DEFAULT_VERIFIED_PROFILE.handle).replace(/^@/, '');
+  const displayHandle = rawHandle || DEFAULT_VERIFIED_PROFILE.handle;
+  const profileUrl = `https://slink.in/@${displayHandle}`;
 
-  useDocumentTitle(`@${displayHandle} — Verified Trust Passport | SLink`);
+  useDocumentTitle(`@${displayHandle} — Verified Profile | SLink`);
 
   const { copied, copy } = useClipboard();
   const [qrModalOpen, setQrModalOpen] = useState(false);
@@ -49,7 +49,7 @@ export const PassportPage: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <h1 className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
-                    {DEFAULT_PASSPORT.fullName}
+                    {DEFAULT_VERIFIED_PROFILE.fullName}
                   </h1>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-[#059669]">
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -58,19 +58,19 @@ export const PassportPage: React.FC = () => {
                 </div>
 
                 <p className="text-sm font-medium text-[#475569]">
-                  {DEFAULT_PASSPORT.headline}
+                  {DEFAULT_VERIFIED_PROFILE.headline}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs text-[#475569]">
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-                    <span>{DEFAULT_PASSPORT.location}</span>
+                    <span>{DEFAULT_VERIFIED_PROFILE.location}</span>
                   </span>
                   <span className="font-mono text-[#0F172A]">
                     slink.in/@{displayHandle}
                   </span>
                   <span className="font-mono text-[11px] text-[#059669]">
-                    Last Verified: {DEFAULT_PASSPORT.lastVerified}
+                    Last Verified: {DEFAULT_VERIFIED_PROFILE.lastVerified}
                   </span>
                 </div>
               </div>
@@ -80,7 +80,7 @@ export const PassportPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <button
                 type="button"
-                onClick={() => copy(passportUrl)}
+                onClick={() => copy(profileUrl)}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 text-xs font-semibold text-[#0F172A] hover:bg-slate-100 transition-colors"
               >
                 {copied ? (
@@ -110,10 +110,10 @@ export const PassportPage: React.FC = () => {
           {/* Cryptographic Attestation Bar */}
           <div className="mt-6 flex flex-col gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 font-mono text-xs sm:flex-row sm:items-center sm:justify-between">
             <span className="text-[#475569]">
-              Attestation ID: <strong className="text-[#0F172A]">{DEFAULT_PASSPORT.attestationId}</strong>
+              Attestation ID: <strong className="text-[#0F172A]">{DEFAULT_VERIFIED_PROFILE.attestationId}</strong>
             </span>
             <span className="truncate text-[11px] text-[#475569]">
-              {DEFAULT_PASSPORT.cryptographicHash}
+              {DEFAULT_VERIFIED_PROFILE.cryptographicHash}
             </span>
           </div>
         </div>
@@ -121,7 +121,7 @@ export const PassportPage: React.FC = () => {
         {/* 3-Node Trust Score & Node Breakdown */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-5 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-subtle flex flex-col items-center justify-center text-center space-y-4">
-            <TrustScoreRing score={DEFAULT_PASSPORT.trustScore} size={146} strokeWidth={11} />
+            <TrustScoreRing score={DEFAULT_VERIFIED_PROFILE.trustScore} size={146} strokeWidth={11} />
             <div>
               <h2 className="font-display text-base font-bold text-[#0F172A]">
                 3-Node Trust Index
@@ -143,13 +143,13 @@ export const PassportPage: React.FC = () => {
                     Node 01 · Identity Verification Pending
                   </p>
                   <p className="mt-0.5 text-xs text-[#475569]">
-                    {DEFAULT_PASSPORT.nodes.identity.method}
+                    {DEFAULT_VERIFIED_PROFILE.nodes.identity.method}
                   </p>
                 </div>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-bold text-amber-700">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{DEFAULT_PASSPORT.nodes.identity.verifiedDate}</span>
+                <span>{DEFAULT_VERIFIED_PROFILE.nodes.identity.verifiedDate}</span>
               </span>
             </div>
 
@@ -163,13 +163,13 @@ export const PassportPage: React.FC = () => {
                     Node 02 · UAN Employment Verification Pending
                   </p>
                   <p className="mt-0.5 text-xs text-[#475569]">
-                    {DEFAULT_PASSPORT.nodes.professional.method}
+                    {DEFAULT_VERIFIED_PROFILE.nodes.professional.method}
                   </p>
                 </div>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-bold text-amber-700">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{DEFAULT_PASSPORT.nodes.professional.totalTenure}</span>
+                <span>{DEFAULT_VERIFIED_PROFILE.nodes.professional.totalTenure}</span>
               </span>
             </div>
 
@@ -183,14 +183,14 @@ export const PassportPage: React.FC = () => {
                     Node 03 · Social Ownership Verification Pending
                   </p>
                   <p className="mt-0.5 text-xs text-[#475569]">
-                    {DEFAULT_PASSPORT.nodes.social.publicCount} Public links ·{' '}
-                    {DEFAULT_PASSPORT.nodes.social.lockedCount} Locked via Selective Disclosure
+                    {DEFAULT_VERIFIED_PROFILE.nodes.social.publicCount} Public links ·{' '}
+                    {DEFAULT_VERIFIED_PROFILE.nodes.social.lockedCount} Locked via Selective Disclosure
                   </p>
                 </div>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-bold text-amber-700">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{DEFAULT_PASSPORT.nodes.social.linkedCount} Accounts · Verification Pending</span>
+                <span>{DEFAULT_VERIFIED_PROFILE.nodes.social.linkedCount} Accounts · Verification Pending</span>
               </span>
             </div>
           </div>
@@ -213,7 +213,7 @@ export const PassportPage: React.FC = () => {
           </div>
 
           <div className="space-y-4">
-            {DEFAULT_PASSPORT.employmentTimeline.map((entry) => (
+            {DEFAULT_VERIFIED_PROFILE.employmentTimeline.map((entry) => (
               <div
                 key={entry.id}
                 className="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:flex-row sm:items-center sm:justify-between"
@@ -257,7 +257,7 @@ export const PassportPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {DEFAULT_PASSPORT.socialAccounts.map((acc) => {
+            {DEFAULT_VERIFIED_PROFILE.socialAccounts.map((acc) => {
               const isLocked = acc.visibility === 'Locked';
               return isLocked ? (
                 <div
@@ -311,10 +311,10 @@ export const PassportPage: React.FC = () => {
         <div className="rounded-2xl border border-white/10 bg-[#0B1220] p-6 sm:p-8 text-white shadow-obsidian flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <h2 className="font-display text-xl font-bold text-white">
-              Claim Your Own SLink Identity
+              Claim Your Verified Profile
             </h2>
             <p className="text-sm text-slate-300">
-              Reserve your canonical <span className="font-mono text-emerald-300">slink.in/@handle</span> and verify your 3-Node Trust Passport.
+              Reserve your canonical <span className="font-mono text-emerald-300">slink.in/@username</span> and prove your identity, UAN employment, and social accounts.
             </p>
           </div>
 
@@ -332,7 +332,7 @@ export const PassportPage: React.FC = () => {
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/70 p-4 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
-            aria-label="Passport QR Code"
+            aria-label="Verified Profile QR Code"
             onClick={() => setQrModalOpen(false)}
           >
             <motion.div
@@ -353,10 +353,10 @@ export const PassportPage: React.FC = () => {
 
               <div>
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#059669]">
-                  Verified Passport QR
+                  Verified Profile QR
                 </span>
                 <h3 className="mt-1 font-display text-lg font-bold text-[#0F172A]">
-                  {DEFAULT_PASSPORT.fullName}
+                  {DEFAULT_VERIFIED_PROFILE.fullName}
                 </h3>
                 <p className="font-mono text-xs text-[#475569]">slink.in/@{displayHandle}</p>
               </div>
@@ -365,7 +365,7 @@ export const PassportPage: React.FC = () => {
                 <svg
                   viewBox="0 0 100 100"
                   className="h-44 w-44"
-                  aria-label={`QR code for ${passportUrl}`}
+                  aria-label={`QR code for ${profileUrl}`}
                 >
                   <rect x="6" y="6" width="24" height="24" rx="3" fill="#0B1220" />
                   <rect x="11" y="11" width="14" height="14" rx="1.5" fill="#FFFFFF" />
@@ -401,11 +401,11 @@ export const PassportPage: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => copy(passportUrl)}
+                onClick={() => copy(profileUrl)}
                 className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] hover:bg-slate-100"
               >
                 {copied ? <Check className="h-4 w-4 text-[#059669]" /> : <Copy className="h-4 w-4" />}
-                <span>{copied ? 'Passport URL Copied' : 'Copy Passport URL'}</span>
+                <span>{copied ? 'Profile URL Copied' : 'Copy Profile URL'}</span>
               </button>
             </motion.div>
           </motion.div>
